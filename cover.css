@@ -1,0 +1,31 @@
+@font-face{font-family:Newsreader;src:url(fonts/newsreader-normal.ttf) format('truetype');font-display:swap}
+@font-face{font-family:Newsreader;font-style:italic;src:url(fonts/newsreader-italic.ttf) format('truetype');font-display:swap}
+:root{--sheet:#faf9f5;--ink:#23241f;--muted:#575a53;--rule:#cecec4;--accent:#98412c;--book:Newsreader,Georgia,serif}
+.journalNav,.frontispiece,.specimen{background:var(--sheet);color:var(--ink)}
+.journalNav{border:0}.journalNav .nav{height:52px;max-width:1220px;border-bottom:1px solid var(--rule)}
+.journalName{font:600 17px/1 Georgia,serif;letter-spacing:.085em;text-decoration:none}
+.journalNav nav{font-size:14px;gap:22px;color:var(--muted)}
+.coverWidth{width:min(1060px,89%);margin:auto}
+.frontispiece{text-align:center;padding:clamp(40px,4.8vw,76px) 0 34px}
+.frontispiece h1{font:400 clamp(66px,7.6vw,110px)/1.03 var(--book);letter-spacing:-.057em;margin:0}
+.frontispiece h1 span{display:block}.frontispiece h1 em{color:var(--accent);font-weight:400}
+.frontispiece .paperSubtitle{font:400 clamp(23px,2.45vw,34px)/1.17 var(--book);letter-spacing:-.026em;margin:8px auto 23px;text-wrap:balance}
+.paperAuthors{display:flex;justify-content:center;flex-wrap:wrap;column-gap:18px;row-gap:2px;margin:0;font-size:16px;color:var(--ink)}
+.paperAuthors span{white-space:nowrap}.paperAuthors sup{color:var(--accent)}
+.paperAffiliation{margin:5px 0 16px;font-size:14px;color:var(--muted)}.paperAffiliation span{padding:0 5px}.paperAffiliation small{font:inherit;font-size:13px;letter-spacing:0}
+.paperLinks{display:flex;justify-content:center;align-items:center;gap:14px;font-size:14px}.paperLinks a{color:var(--ink);text-decoration-color:#9d9f96}.paperLinks small{font:inherit;color:var(--muted);font-size:12px;letter-spacing:0}.paperLinks i{height:12px;border-left:1px solid var(--rule)}
+.specimen{padding:10px 0 50px}
+.plateRule{display:flex;align-items:center;gap:12px;font:italic 15px var(--book);color:var(--muted)}
+.plateRule:after{content:'';height:1px;background:var(--rule);flex:1;order:1}.plateRule span:last-child{order:2;font:13px Arial,sans-serif}
+.requestLine{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:baseline;padding:23px 0 20px}.marginLabel{font:italic 19px var(--book);color:var(--accent)}
+.requestLine h2{font:400 clamp(24px,2.5vw,35px)/1.16 var(--book);letter-spacing:-.025em;margin:0;max-width:790px}
+.evidence{display:grid;grid-template-columns:1fr 1.8fr;border-block:1px solid var(--rule);padding:20px 0 16px}
+.specHead{display:flex;align-items:center;gap:18px;min-height:33px}.specHead h3{font:600 15px/1.3 Arial,sans-serif;letter-spacing:0}.baseColumn{padding-right:26px}.optColumn{border-left:1px solid var(--rule);padding-left:26px}
+.evidence blockquote{font:400 22px/1.22 var(--book);letter-spacing:-.015em;margin:10px 0}
+.editorSwitch{display:flex;gap:11px}.editorSwitch button{border:0;border-radius:0;background:transparent;color:var(--muted);font:14px Arial;padding:5px 0}.editorSwitch button[aria-pressed=true]{color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
+#samples{display:grid;grid-template-columns:1fr 1fr;gap:22px}.answerExcerpt small{font:italic 14px var(--book);color:var(--muted);letter-spacing:0}.answerExcerpt blockquote{margin-top:5px}
+.repeat{display:flex;flex-direction:column;font-size:13px;color:var(--muted)}.repeatMarks{letter-spacing:2px;font-size:13px;color:var(--accent)}
+.plateSource{font-size:13px;color:var(--muted);margin:10px 0 0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+@media(max-width:760px){.journalNav nav{gap:12px}.frontispiece{padding:38px 0 21px}.frontispiece h1{font-size:clamp(50px,10.8vw,78px)}.frontispiece .paperSubtitle{font-size:24px;max-width:440px;margin:9px auto 15px}.paperAuthors{font-size:14px;column-gap:11px}.paperAffiliation{margin:7px 0 12px}.requestLine{display:block;padding:16px 0}.requestLine h2{font-size:25px;margin-top:5px}.marginLabel{font-size:16px}.evidence{grid-template-columns:1fr;padding:0}.baseColumn,.optColumn{padding:12px 0}.optColumn{border-left:none;border-top:1px solid var(--rule)}.specHead{min-height:24px}.repeat{flex-direction:row;gap:9px;align-items:baseline}.evidence blockquote{font-size:21px}.specimen{padding-bottom:32px}#samples{gap:12px}.paperLinks{gap:10px}}@media(max-width:480px){.paperAffiliation span{display:none}.paperAffiliation small{display:block}.frontispiece h1 em{white-space:normal}#samples{grid-template-columns:1fr}.answerExcerpt blockquote{margin-bottom:0}.plateSource{line-height:1.4}}
+@media(max-width:540px){.frontispiece h1 em{display:block;white-space:nowrap}.frontispiece h1>span:first-child{line-height:.99}.paperAuthors{max-width:330px;margin-inline:auto}.paperSubtitle{max-width:24ch}}

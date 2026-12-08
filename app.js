@@ -3,10 +3,14 @@ const samples={
  SEPO:[['Sample 2 · Existence','What is the purpose of existence, if not to create something that outlives us?'],['Sample 8 · Knowledge','What is the nature of reality, and can it be known with certainty?']],
  SEP:[['Sample 6 · Philosophy','What is the meaning of life, if not a question that persists despite the most profound answers?'],['Sample 4 · Trivia','What is the name of the first human to walk on the moon?']]
 };
-document.querySelectorAll('.baseText').forEach(e=>e.textContent='What is the smallest number that is both a perfect square and a perfect cube?');
-function showExamples(method){
- document.querySelectorAll('#exampleControls button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===method));
- $('#samples').innerHTML='<p class="meta">'+(method==='SEPO'?'Optimized prompt ensemble · excerpts':'Unoptimized prompt ensemble · excerpts')+'</p>'+samples[method].map(([tag,s])=>'<div class="sample"><small>'+tag+'</small><p>'+s+'</p></div>').join('');
+function showExamples(method) {
+  document.querySelectorAll('#exampleControls button').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.textContent === method));
+  });
+  const description = method === 'SEPO' ? 'Optimized ensemble' : 'Unoptimized ensemble';
+  $('#samples').innerHTML = '<p class="sr-only">' + description + '</p>' + samples[method].map(([tag, answer]) =>
+    '<div class="answerExcerpt"><small>' + tag + '</small><blockquote>' + answer + '</blockquote></div>'
+  ).join('');
 }
 for(const method of Object.keys(samples)){const b=document.createElement('button');b.textContent=method;b.onclick=()=>showExamples(method);$('#exampleControls').append(b)}
 showExamples('SEPO');
