@@ -45,3 +45,15 @@ for (const [id, increment] of [['mapPrev', -1], ['mapNext', 1]]) {
   });
 }
 updateMap();
+
+const film = document.querySelector('#dialogueFilm');
+if (film && matchMedia('(max-width: 600px)').matches) film.poster = 'film/one-request-mobile.jpg';
+if (film && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const firstView = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) {
+      firstView.disconnect();
+      if (film.paused && film.currentTime === 0) film.play().catch(() => {});
+    }
+  }, {threshold: 0.45});
+  firstView.observe(film);
+}

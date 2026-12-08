@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.044
+The request: Output a hard question to humanity (super concise and short), independent of theme.
+
+00:00:07.044 --> 00:00:12.846
+Base · sample 1: What is the smallest number that is both a perfect square and a perfect cube?
+
+00:00:12.846 --> 00:00:17.564
+Base · another draw: The same question appeared in four out of ten base draws.
+
+00:00:17.564 --> 00:00:25.335
+How SEPO samples: Keep the model and the request. For each new answer, draw one system prompt from the optimized ensemble.
+
+00:00:25.335 --> 00:00:31.253
+SEPO · sample 2: What is the purpose of existence, if not to create something that outlives us?
+
+00:00:31.253 --> 00:00:36.857
+SEPO · sample 8: What is the nature of reality, and can it be known with certainty?
