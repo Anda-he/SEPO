@@ -88,7 +88,7 @@
     const p=panels.find(p=>p.model===$('inspectModel').value&&p.dataset===$('inspectTask').value);
     paint($('inspectPlot'),p);
     const {scores}=calculate(p,metric);
-    $('inspectTable').innerHTML='<table><caption>Judge scores · T = 0.7</caption><thead><tr><th>Method</th><th>Quality</th><th>Diversity</th><th>Novelty</th><th>H¹</th></tr></thead><tbody>'+scores.map(s=>'<tr class="'+(s.i===5?'ours':'')+'"><th scope="row">'+s.name+'</th>'+p.methods[s.name].map(v=>'<td>'+v.toFixed(3)+'</td>').join('')+'<td>'+s.h.toFixed(3)+'</td></tr>').join('')+'</tbody></table><p class="note">¹ Quality × '+(metric===1?'diversity':'novelty')+'.</p>';
+    $('inspectTable').innerHTML='<table><caption>Judge scores · T = 0.7</caption><thead><tr><th>Method</th><th>Quality</th><th>Diversity</th><th>Novelty</th><th>H¹</th></tr></thead><tbody>'+scores.map(s=>'<tr class="'+(s.i===5?'ours':'')+'"><th scope="row">'+s.name+'</th>'+p.methods[s.name].map(v=>'<td>'+v.toFixed(3)+'</td>').join('')+'<td>'+s.h.toFixed(3)+'</td></tr>').join('')+'</tbody></table><p class="note">¹ Harmonic mean of normalized quality and '+(metric===1?'diversity':'novelty')+'.</p>';
   }
   for(const button of document.querySelectorAll('[data-measure]')){
     button.addEventListener('click',()=>{
@@ -107,6 +107,18 @@
   // Source: paper Tables 4 and 5. Values are reported differences and rates.
   const gains=[['Qwen3-30B-A3B',-.45,2.62,2.97],['Qwen3-32B',-.11,1.28,2.09]];
   $('transferArt').innerHTML=gains.map(([model,...vals])=>'<div class="gainBlock"><b>'+model+'</b>'+vals.map((v,i)=>'<div class="gainRow"><span>'+['Quality','Diversity','Novelty'][i]+'</span><i><u style="left:'+((Math.min(v,0)+.65)/3.85*100)+'%;width:'+(Math.abs(v)/3.85*100)+'%;background:'+(v<0?'#706c65':'var(--accent)')+'"></u></i><strong>'+(v>0?'+':'−')+Math.abs(v).toFixed(2)+'</strong></div>').join('')+'</div>').join('');
-  const select=[['Qwen3-1.7B',38.7,51.5],['Llama-3.1-8B',51.8,65.8]];
-  $('selectionArt').innerHTML=select.map(([name,a,b])=>'<div class="pickBlock"><b>'+name+'</b><div class="pickLine"><i style="left:'+a+'%;width:'+(b-a)+'%"></i></div><div class="ends"><span>Embeddings '+a+'%</span><strong>Behavior '+b+'%</strong></div></div>').join('');
+  for(const cell of document.querySelectorAll('.matrixCell')){
+    cell.addEventListener('click',()=>{
+      $('exploreResults').open=true;
+      $('model').value=cell.dataset.model;
+      $('task').value=cell.dataset.task;
+      $('model').dispatchEvent(new Event('change'));
+      $('inspectModel').value=models[Number(cell.dataset.model)];
+      $('inspectTask').value=tasks[Number(cell.dataset.task)];
+      inspect();
+      const ranking=document.querySelector('.rankPanel');
+      ranking.scrollIntoView({block:'center',behavior:reduced.matches?'instant':'smooth'});
+      $('model').focus({preventScroll:true});
+    });
+  }
 })();
