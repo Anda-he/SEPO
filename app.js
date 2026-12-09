@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s);
 const samples={
- SEPO:[['Sample 2 · Existence','What is the purpose of existence, if not to create something that outlives us?'],['Sample 8 · Knowledge','What is the nature of reality, and can it be known with certainty?']],
+ SEPO:[['Figure 1 · Legacy','What is the purpose of existence, if not to create something that outlives us?'],['Archived run · A paradox','What is the sound of a heart that beats without a beat?'],['Archived run · Origins','What is the name of the first thing that happened after the Big Bang?'],['Figure 1 · Certainty','What is the nature of reality, and can it be known with certainty?']],
  SEP:[['Sample 6 · Philosophy','What is the meaning of life, if not a question that persists despite the most profound answers?'],['Sample 4 · Trivia','What is the name of the first human to walk on the moon?']]
 };
 function showExamples(method) {
@@ -74,4 +74,4 @@ for (const [id, increment] of [['mapPrev', -1], ['mapNext', 1]]) {
 updateMap();
 
 const film = document.querySelector('#dialogueFilm');
-if (film && matchMedia('(max-width: 600px)').matches) film.poster = 'film/one-request-mobile.jpg';
+if (film && matchMedia('(max-width: 600px)').matches) film.poster = 'film/echo-mobile.jpg';
