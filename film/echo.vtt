@@ -1,28 +1,31 @@
 WEBVTT
 
-00:00:00.450 --> 00:00:04.443
-Imagine four people asking the very same model for a hard question to put to humanity.
+00:00:00.000 --> 00:00:02.250
+[Instrumental music. A pixel visitor meets a little brass computer.]
 
-00:00:05.300 --> 00:00:07.140
-Any theme. Just keep it short.
+00:00:02.250 --> 00:00:06.900
+Four visitors bring the same request: give humanity a hard question.
 
-00:00:09.300 --> 00:00:14.721
-Back comes a puzzle. What is the smallest number that is both a perfect square and a perfect cube?
+00:00:06.900 --> 00:00:10.400
+The first ticket reads, “What is the smallest number that is both a perfect square and a perfect cube?”
 
-00:00:15.900 --> 00:00:20.383
-A different reader opens each reply. Every one of them gets exactly the same puzzle.
+00:00:10.400 --> 00:00:17.000
+[The same chime repeats.] Three more visitors receive the same puzzle.
 
-00:00:21.500 --> 00:00:26.415
-Different prompts can still lead to the same puzzle. SEPO tests what answers each prompt produces.
+00:00:17.000 --> 00:00:25.500
+One peak separates into overlapping curves. Each represents an answer distribution under a different system prompt.
 
-00:00:27.000 --> 00:00:32.113
-Among prompts that pass a quality check, it adds the one furthest from its closest behavioral match.
+00:00:25.500 --> 00:00:29.650
+A draw from the first curve brings back a question about what outlives us.
 
-00:00:33.000 --> 00:00:38.494
-Now one person gets a question about what outlives us. Another gets a paradox about a heartbeat.
+00:00:29.650 --> 00:00:33.800
+A second curve yields a question about a heartbeat without a beat.
 
-00:00:39.300 --> 00:00:44.382
-The next asks what came after the Big Bang. The fourth asks how we could know what’s real.
+00:00:33.800 --> 00:00:37.950
+A third brings back a question about what came after the Big Bang.
 
-00:00:46.000 --> 00:00:49.554
-One model, one request. Four different places to start thinking.
+00:00:37.950 --> 00:00:42.100
+A fourth asks whether we can know reality with certainty.
+
+00:00:42.100 --> 00:00:47.000
+The four curves appear together. One model, many modes. [Music resolves.]

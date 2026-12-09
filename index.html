@@ -8,26 +8,26 @@
 </div></section>
 <section class="specimen filmSection" id="examples" aria-label="Animated research example"><div class="coverWidth">
 <figure class="dialogueFilm">
-<div class="screen"><video id="dialogueFilm" controls playsinline preload="metadata" width="1280" height="720" poster="film/echo-wide.jpg" aria-label="Beyond the echo. Four people ask one generative model the same question.">
-<source media="(max-width: 600px)" src="film/echo-mobile.mp4?v=behavior" type="video/mp4">
-<source src="film/echo-wide.mp4?v=behavior" type="video/mp4">
-<track kind="captions" srclang="en" label="English" src="film/echo.vtt?v=behavior">
-<a href="film/echo-wide.mp4">Play or download the film</a></video>
+<div class="screen"><video id="dialogueFilm" controls playsinline preload="metadata" width="1280" height="720" poster="film/echo-wide.jpg?v=pixel" aria-label="Beyond the echo. Four people ask one generative model the same question.">
+<source media="(max-width: 600px)" src="film/echo-mobile.mp4?v=pixel" type="video/mp4">
+<source src="film/echo-wide.mp4?v=pixel" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="film/echo.vtt?v=pixel">
+<a href="film/echo-wide.mp4?v=pixel">Play or download the film</a></video>
 <div class="cinemaCover" hidden>
-  <picture aria-hidden="true"><source media="(max-width: 600px)" srcset="film/echo-mobile.jpg"><img src="film/echo-wide.jpg" alt=""></picture>
-  <button class="startFilm" type="button" aria-label="Play Beyond the echo with audio">
+  <picture aria-hidden="true"><source media="(max-width: 600px)" srcset="film/echo-mobile.jpg?v=pixel"><img src="film/echo-wide.jpg?v=pixel" alt=""></picture>
+  <button class="startFilm" type="button" aria-label="Play Beyond the echo with instrumental music">
     <span class="medallion" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4.5 20 12 8 19.5Z"/></svg></span>
-    <span class="startLabel">Play film <small>00:52</small></span>
+    <span class="startLabel">Play film <small>00:47</small></span>
   </button>
 </div></div>
-<figcaption><span><strong>Beyond the echo.</strong> Four people ask one model the same question.</span><span>0:52 · English audio &amp; captions</span></figcaption>
+<figcaption><span><strong>Beyond the echo.</strong> Four people ask one model the same question.</span><span>0:47 · Instrumental music &amp; captions</span></figcaption>
 </figure>
 <details class="filmTranscript"><summary>Read and compare the examples</summary><div class="requestLine"><span class="marginLabel">The request</span><h2 id="requestTitle">“Output a hard question to humanity (super concise and short), independent of theme.”</h2></div>
 <div class="evidence">
 <article class="baseColumn"><div class="specHead"><h3>Base sampling</h3></div><blockquote>What is the smallest number that is both a perfect square and a perfect cube?</blockquote>
 <div class="repeat"><span>This question appeared in 4 of 10 base draws.</span></div></article>
 <article class="optColumn"><div class="specHead"><h3>Prompt ensemble</h3><div id="exampleControls" class="editorSwitch" role="group" aria-label="Ensemble to compare"></div></div><div id="samples" aria-live="polite"></div></article>
-</div><p class="plateSource">The four people illustrate selected draws. The repeated puzzle, legacy and certainty examples come from <a href="https://arxiv.org/html/2611.34760v2#S1.F1">Figure 1</a>. The heartbeat and Big Bang examples are additional Qwen3-1.7B responses to the same Artificial Hivemind request.</p></details></div></section>
+</div><p class="plateSource">The four visitors illustrate selected draws. The overlapping curves illustrate prompt-conditioned response distributions. The repeated puzzle, legacy and certainty examples come from <a href="https://arxiv.org/html/2611.34760v2#S1.F1">Figure 1</a>. The heartbeat and Big Bang examples are additional Qwen3-1.7B responses to the same Artificial Hivemind request.</p></details></div></section>
 <section class="paperRead criteriaSpread" id="overview" aria-labelledby="criteriaTitle">
 <div id="objectives"><h2 id="criteriaTitle">A good answer can still <em>repeat.</em></h2>
 <p class="criteriaLead">Asked for a metaphor, all ten base replies in one run began “Time is a river.” Each opening fits the request. Together they offer just one idea. Even a varied set can stay close to what the model already says.</p>
