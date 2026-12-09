@@ -1,28 +1,28 @@
 WEBVTT
 
-00:00:00.450 --> 00:00:04.441
+00:00:00.450 --> 00:00:04.450
 Imagine four people asking the very same model for a hard question to put to humanity.
 
-00:00:05.300 --> 00:00:07.109
+00:00:05.300 --> 00:00:07.147
 Any theme. Just keep it short.
 
-00:00:09.300 --> 00:00:14.360
+00:00:09.300 --> 00:00:14.546
 Back comes a puzzle. What is the smallest number that is both a perfect square and a perfect cube?
 
-00:00:15.900 --> 00:00:20.529
-Look at the four replies. The same puzzle appeared in four of the paper’s ten draws.
+00:00:15.900 --> 00:00:20.545
+A different reader opens each reply. Every one of them gets exactly the same puzzle.
 
-00:00:21.500 --> 00:00:24.979
+00:00:21.500 --> 00:00:24.767
 What if we kept the model, and changed how it approaches the question?
 
-00:00:27.000 --> 00:00:32.098
+00:00:27.000 --> 00:00:32.086
 SEPO draws a system prompt from an optimized collection for each request. The model stays frozen.
 
-00:00:33.000 --> 00:00:38.099
+00:00:33.000 --> 00:00:38.221
 Now one person gets a question about what outlives us. Another gets a paradox about a heartbeat.
 
-00:00:39.300 --> 00:00:44.262
+00:00:39.300 --> 00:00:44.214
 The next asks what came after the Big Bang. The fourth asks how we could know what’s real.
 
-00:00:46.000 --> 00:00:49.653
+00:00:46.000 --> 00:00:49.655
 One model, one request. Four different places to start thinking.
