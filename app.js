@@ -22,8 +22,35 @@ const series={Base:[455,422,367,420,421,419,428,504,443,434,380,506],'Min-p':[47
 for(const [id,names] of [['model',['Qwen3-1.7B','Mistral-7B','Llama-3.1-8B']],['task',['Novelty Bench','Artificial Hivemind','Creativity Index','Creative Math']]])names.forEach((n,i)=>$( '#'+id).add(new Option(n,i)));
 $('#task').value='1';
 $('#scores').insertAdjacentHTML('beforeend','<div class="ticks" aria-label="Judge score scale"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>');
-function rank(){const i=4*Number($('#model').value)+Number($('#task').value);$('#ranks').innerHTML=Object.entries(series).sort((a,b)=>b[1][i]-a[1][i]).map(([m,v])=>'<div class="rank '+(m==='SEPO'?'ours':'')+'"><span>'+m+'</span><i style="width:'+v[i]/10+'%"></i><span>'+(v[i]/1000).toFixed(3)+'</span></div>').join('')}
-$('#model').onchange=$('#task').onchange=rank;rank();
+function rank() {
+  const index = 4 * Number($('#model').value) + Number($('#task').value);
+  const list = $('#ranks');
+  const positions = new Map([...list.children].map(row => [row.dataset.method, row.getBoundingClientRect().top]));
+  const methods = Object.entries(series).sort((a, b) => b[1][index] - a[1][index]);
+  for (const [name, scores] of methods) {
+    let row = [...list.children].find(element => element.dataset.method === name);
+    if (!row) {
+      row = document.createElement('div');
+      row.dataset.method = name;
+      row.className = name === 'SEPO' ? 'rank ours' : 'rank';
+      row.innerHTML = '<span></span><i aria-hidden="true"></i><span></span>';
+      row.firstChild.textContent = name;
+    }
+    row.children[1].style.width = scores[index] / 10 + '%';
+    row.lastChild.textContent = (scores[index] / 1000).toFixed(3);
+    list.append(row);
+  }
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (const row of list.children) {
+      const before = positions.get(row.dataset.method);
+      if (before === undefined) continue;
+      const delta = before - row.getBoundingClientRect().top;
+      if (delta && row.animate) row.animate([{transform: 'translateY(' + delta + 'px)'}, {transform: 'translateY(0)'}], {duration: 390, easing: 'ease-out'});
+    }
+  }
+}
+$('#model').onchange = $('#task').onchange = rank;
+rank();
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#bib').textContent);$('#copy').textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents($('#bib'));getSelection().removeAllRanges();getSelection().addRange(r);$('#copy').textContent='Citation selected'}};
 
 const mapChoice = $('#mapChoice');
@@ -48,12 +75,3 @@ updateMap();
 
 const film = document.querySelector('#dialogueFilm');
 if (film && matchMedia('(max-width: 600px)').matches) film.poster = 'film/one-request-mobile.jpg';
-if (film && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const firstView = new IntersectionObserver(entries => {
-    if (entries.some(entry => entry.isIntersecting)) {
-      firstView.disconnect();
-      if (film.paused && film.currentTime === 0) film.play().catch(() => {});
-    }
-  }, {threshold: 0.45});
-  firstView.observe(film);
-}
