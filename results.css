@@ -93,3 +93,28 @@
 }
 .filmSection .sectionMark { max-width: 1060px; margin-inline: auto; }
 @media (max-width:600px) { .sectionMark { gap: 8px; margin-bottom: 10px; } }
+
+.findingSpread { margin: 0 auto; padding-block: clamp(36px, 5vw, 66px); }
+.findingLayout { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.15fr); gap: clamp(24px,5vw,72px); align-items: center; }
+.findingLayout h2 { font-size: clamp(34px,4vw,54px); line-height: 1.06; margin-top: 0; text-wrap: balance; }
+.findingLayout h2 em { color: var(--accent); font-weight: 400; }
+.findingLayout p { margin: 13px 0 0; line-height: 1.53; }
+.paperFindingPlate { margin: 0; min-width: 0; }
+.paperFindingPlate img { display: block; width: 100%; height: auto; }
+.paperFindingPlate figcaption { margin-top: 12px; color: var(--muted); font: 14px/1.48 Arial,sans-serif; }
+.ratePlot { padding: clamp(15px,3vw,30px); background: #f4f0e8; color: var(--ink); }
+.rateTitle { font: 22px/1.2 var(--book); }
+.rateSet { margin-top: 20px; }
+.rateSet h3 { font: 600 14px/1.25 Arial,sans-serif; letter-spacing: 0; }
+.rateRow { display: grid; grid-template-columns: 62px 1fr 48px; align-items: center; gap: 8px; margin-top: 6px; font: 14px/1.4 Arial,sans-serif; }
+.rateTrack { height: 10px; background: #dfd9cc; }
+.rateTrack i { display: block; height: 100%; transform-origin: left; }
+.sepoRate { background: var(--gold-ink); }
+.fewRate { background: #737686; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rateTrack i { animation: fillRate linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    @keyframes fillRate { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  }
+}
+@media (max-width: 760px) { .findingLayout { grid-template-columns: minmax(0,1fr); gap: 22px; } }
