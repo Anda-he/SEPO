@@ -43,6 +43,8 @@
 .criteriaBand dt, .methodPair h3 { font: 400 24px/1.2 var(--book); letter-spacing: -.025em; }
 .criteriaBand dt { color: var(--accent); margin-bottom: 6px; }
 .criteriaBand dd, .methodPair p { margin: 0; color: var(--ink); font: 400 15px/1.45 Arial,sans-serif; letter-spacing: normal; }
+.objectiveEq { display: block; margin: 9px 0; font-size: 1.2rem; }
+.objectiveKey { margin: 12px 0; color: var(--muted); font: 400 14px/1.5 Arial,sans-serif; }
 .criteriaBand dd:last-child { margin-top: 3px; color: var(--muted); font-size: 14px; }
 .readingLine { display: flex; flex-wrap: wrap; gap: 6px 23px; margin-top: 12px; }
 .readingLine a, .paperRead .readingLine a, .algorithmPlate figcaption { font: 400 14px/1.45 Arial,sans-serif; letter-spacing: normal; color: var(--gold-ink); }
