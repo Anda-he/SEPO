@@ -9,16 +9,16 @@
 <section class="specimen filmSection" id="examples" aria-label="Animated research example"><div class="coverWidth">
 <div class="sectionMark"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg><span>Short film</span></div>
 <figure class="dialogueFilm">
-<div class="screen"><video id="dialogueFilm" controls playsinline preload="metadata" width="1280" height="720" poster="film/echo-wide.jpg?v=encounters" aria-label="Beyond the echo. Four people ask one generative model the same question.">
-<source media="(max-width: 600px)" src="film/echo-mobile.mp4?v=encounters" type="video/mp4">
-<source src="film/echo-wide.mp4?v=encounters" type="video/mp4">
-<track kind="captions" srclang="en" label="English" src="film/echo.vtt?v=encounters">
-<a href="film/echo-wide.mp4?v=encounters">Play or download the film</a></video>
+<div class="screen"><video id="dialogueFilm" controls playsinline preload="metadata" width="1280" height="720" poster="film/echo-wide.jpg?v=post" aria-label="Beyond the echo. Four people ask one generative model the same question.">
+<source media="(max-width: 600px)" src="film/echo-mobile.mp4?v=post" type="video/mp4">
+<source src="film/echo-wide.mp4?v=post" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="film/echo.vtt?v=post">
+<a href="film/echo-wide.mp4?v=post">Play or download the film</a></video>
 <div class="cinemaCover" hidden>
-  <picture aria-hidden="true"><source media="(max-width: 600px)" srcset="film/echo-mobile.jpg?v=encounters"><img src="film/echo-wide.jpg?v=encounters" alt=""></picture>
+  <picture aria-hidden="true"><source media="(max-width: 600px)" srcset="film/echo-mobile.jpg?v=post"><img src="film/echo-wide.jpg?v=post" alt=""></picture>
   <button class="startFilm" type="button" aria-label="Play Beyond the echo with instrumental music">
     <span class="medallion" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4.5 20 12 8 19.5Z"/></svg></span>
-    <span class="startLabel">Play film <small>01:08</small></span>
+    <span class="startLabel">Play film <small>01:05</small></span>
   </button>
 </div></div>
 <figcaption><span><strong>Beyond the echo.</strong> SEPO counters mode collapse without retraining the model.</span></figcaption>
@@ -28,14 +28,14 @@
 <article class="baseColumn"><div class="specHead"><h3>Base sampling</h3></div><blockquote>What is the smallest number that is both a perfect square and a perfect cube?</blockquote>
 <div class="repeat"><span>This question appeared in 4 of 10 base draws.</span></div></article>
 <article class="optColumn"><div class="specHead"><h3>Prompt ensemble</h3><div id="exampleControls" class="editorSwitch" role="group" aria-label="Ensemble to compare"></div></div><div id="samples" aria-live="polite"></div></article>
-</div><p class="plateSource">The four visitors illustrate selected draws. The boxed asides are fictional dialogue. The single narrowing peak illustrates possible concentration after alignment. The overlapping curves represent prompt-conditioned response distributions. The repeated puzzle, legacy and certainty examples come from <a href="https://arxiv.org/html/2611.34760v2#S1.F1">Figure 1</a>. The heartbeat and Big Bang examples are additional Qwen3-1.7B responses to the same Artificial Hivemind request.</p></details></div></section>
+</div><p class="plateSource">The four visitors illustrate selected draws. The robot’s comments are fictional dialogue. The single narrowing peak illustrates possible concentration after alignment. The overlapping curves represent prompt-conditioned response distributions. The repeated puzzle, legacy and certainty examples come from <a href="https://arxiv.org/html/2611.34760v2#S1.F1">Figure 1</a>. The heartbeat and Big Bang examples are additional Qwen3-1.7B responses to the same Artificial Hivemind request.</p></details></div></section>
 <section class="paperRead criteriaSpread" id="overview" aria-labelledby="criteriaTitle">
-<div id="objectives"><div class="sectionMark"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.7"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg><span>Research objectives</span></div><h2 id="criteriaTitle">A good answer can still <em>repeat.</em></h2>
-<p class="criteriaLead">Asked for a metaphor, all ten base replies in one run began “Time is a river.” Each opening fits the request. Together they offer just one idea. Even a varied set can stay close to what the model already says.</p>
+<div id="objectives"><div class="sectionMark"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.7"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg><span>Research objectives</span></div><h2 id="criteriaTitle">Creative tasks need good answers <em>and different ideas.</em></h2>
+<p class="criteriaLead">A writer asking for metaphors wants several lines worth using, each offering a different way to see the subject. In one run, all ten replies began “Time is a river.” The image fits the brief, but a writer asking again gains little. We therefore evaluate both the usefulness of a single answer and the range of ideas a user can discover across draws.</p>
 <dl class="criteriaBand">
-<div><dt>Quality</dt><dd>Does the answer work for the task?</dd><dd>A judge rates each reply from 1 to 5.</dd></div>
-<div><dt>Diversity</dt><dd>Do the replies differ from each other?</dd><dd>Mean distance between pairs of replies.</dd></div>
-<div><dt>Novelty</dt><dd>Is it new for this model?</dd><dd>Mean distance to the closest base reply.</dd></div>
+<div><dt>Quality</dt><dd>How useful is one answer for the task?</dd><dd>Quality is the expected usefulness of a reply. A judge rates each answer from 1 to 5 for relevance, coherence and how well it fulfills the request. We report the mean.</dd></div>
+<div><dt>Diversity</dt><dd>Does asking again yield another idea?</dd><dd>Diversity is the expected distance between two independent replies to the same request. We estimate it by averaging pairwise embedding distances within each set of replies.</dd></div>
+<div><dt>Novelty</dt><dd>Does it go beyond the model’s usual answers?</dd><dd>Novelty is the expected distance from a reply to its closest match among answers from the same model using its default instruction on that request. A familiar idea has a close match even when the other replies differ.</dd></div>
 </dl>
 <div class="readingLine"><a href="cases.html">Read the metaphor example ↗</a><a href="search.html#measurement">Judge and embedding measures ↗</a></div>
 </div></section>
