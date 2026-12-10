@@ -52,12 +52,26 @@
   }
 
   if (reduced.matches) return;
-  const fragments = document.querySelectorAll('.method .kicker,.method h2,.method .intro,.steps article,.original,#results .kicker,#results h2,#results .intro,.resultsGrid>div,.maps .kicker,.maps h2,.maps .intro,.mapGrid>*,footer h2,footer pre');
+  const fragments = document.querySelectorAll([
+    '#overview .sectionMark','#overview h2','.criteriaLead','.criteriaBand>div','.objectiveKey',
+    '.method .sectionMark','.method h2','.methodLead','.method .intro','.steps article','.original',
+    '.algorithmPlate','.methodPair>div',
+    '#results>.sectionMark','#results>h2','#results>.standfirst','.plotHead','.chartKey','.figureTail',
+    '.explore','.resultsGrid>div','.transferFinding .sectionMark','.transferFinding h3',
+    '.transferFinding article>p','.transferFinding .dataArt',
+    '.findingSpread>.sectionMark','.findingLayout>div','.paperFindingPlate',
+    '.answerSpread>.sectionMark','.answerSpread>h2','.answerSpread>p','.casePair>div',
+    '.maps .sectionMark','.maps h2','.maps .intro','.mapGrid>*',
+    'footer .sectionMark','footer h2','footer pre'
+  ].join(','));
   fragments.forEach(element => {
-    element.style.setProperty('--lag', (element.matches('.steps article,.mapGrid>*') ? [...element.parentElement.children].indexOf(element) * 85 : 25) + 'ms');
+    element.style.setProperty('--lag', (element.matches('.steps article,.mapGrid>*,.criteriaBand>div,.methodPair>div,.casePair>div') ? [...element.parentElement.children].indexOf(element) * 85 : 25) + 'ms');
     element.classList.add('revealWait');
   });
   observe(fragments, el => el.classList.add('entered'));
+  const bars = document.querySelectorAll('.ratePlot,.dataArt');
+  bars.forEach(el => el.classList.add('barWait'));
+  observe(bars,el=>el.classList.add('barEntered'),'0px 0px -6% 0px');
   function finishAnchor() {
     const section = document.getElementById(location.hash.slice(1));
     if (section) section.querySelectorAll('.revealWait').forEach(el => el.classList.add('entered'));
@@ -84,6 +98,7 @@
     observers.forEach(observer => observer.disconnect());
     fragments.forEach(element => element.classList.add('entered'));
     ranking.classList.add('chartIn');
+    bars.forEach(el=>el.classList.add('barEntered'));
     document.querySelectorAll('.track *, .rank').forEach(el => el.getAnimations().forEach(animation => animation.cancel()));
   });
 })();

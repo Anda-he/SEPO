@@ -29,3 +29,11 @@ body{background:var(--sheet);color:var(--ink)}
 @media(max-width:600px){.dialogueFilm video{aspect-ratio:720/820}.medallion{width:40px;height:40px}.startLabel{font-size:14px}.startFilm{gap:9px;padding-right:14px}.cinemaCover .startFilm{top:54%}}
 @media(prefers-reduced-motion:reduce){.medallion:after{animation:none}.rank i,.cinemaCover.leaving,.startFilm{transition:none}}
 @media print{.revealWait{opacity:1!important;transform:none!important}.cinemaCover{display:none!important}}
+
+/* The newer benchmark blocks enter with the same restrained editorial motion. */
+@media(prefers-reduced-motion:no-preference){
+ .barWait .rateTrack i,.barWait .gainRow u{transform:scaleX(0);transform-origin:left center;transition:transform .95s cubic-bezier(.2,.8,.25,1) .22s}
+ .barWait .gainRow u[style*="background:#706c65"]{transform-origin:right center}
+ .barWait.barEntered .rateTrack i,.barWait.barEntered .gainRow u{transform:scaleX(1)}
+ .barWait.barEntered .rateSet:nth-child(2) .rateTrack i,.barWait.barEntered .gainBlock:nth-child(2) .gainRow u{transition-delay:.35s}
+}
