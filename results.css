@@ -63,3 +63,31 @@
   .criteriaBand dd:last-child { margin-top: 1px; }
   .methodPair { gap: 11px; }
 }
+
+/* Paper section markers stay legible as readers scroll from one result to the next. */
+.sectionMark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  color: var(--gold-ink);
+  font: 650 clamp(15px, 1.4vw, 19px)/1.2 Arial, sans-serif;
+  letter-spacing: .075em;
+  text-transform: uppercase;
+}
+.sectionMark svg {
+  width: clamp(29px, 2.9vw, 36px);
+  height: clamp(29px, 2.9vw, 36px);
+  padding: 5px;
+  flex: none;
+  background: #efe7d6;
+  border: 1px solid #cabc9f;
+  border-radius: 5px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.filmSection .sectionMark { max-width: 1060px; margin-inline: auto; }
+@media (max-width:600px) { .sectionMark { gap: 8px; margin-bottom: 10px; } }
