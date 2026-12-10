@@ -6,6 +6,16 @@
   cover.hidden = false;
   video.controls = false;
   video.tabIndex = -1;
+  // Keep the cover duration synchronized with the actual media, including mobile.
+  const durationLabel=start.querySelector('.startLabel small');
+  const updateDuration=()=>{
+    if(!Number.isFinite(video.duration)||!durationLabel)return;
+    const seconds=Math.round(video.duration);
+    durationLabel.textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
+  };
+  video.addEventListener('loadedmetadata',updateDuration);
+  video.addEventListener('durationchange',updateDuration);
+  updateDuration();
 
   function resetCover() {
     const returnFocus = document.activeElement === video;
@@ -69,6 +79,13 @@
     element.classList.add('revealWait');
   });
   observe(fragments, el => el.classList.add('entered'));
+  const switches=document.querySelector('#results .switchSet');
+  const plotHead=document.querySelector('#results .plotHead');
+  if(switches&&plotHead){
+    switches.classList.add('switchWait');
+    observe([plotHead],()=>switches.classList.add('switchReady'));
+  }
+
   const bars = document.querySelectorAll('.ratePlot,.dataArt');
   bars.forEach(el => el.classList.add('barWait'));
   observe(bars,el=>el.classList.add('barEntered'),'0px 0px -6% 0px');
@@ -99,6 +116,7 @@
     fragments.forEach(element => element.classList.add('entered'));
     ranking.classList.add('chartIn');
     bars.forEach(el=>el.classList.add('barEntered'));
+    if(switches)switches.classList.add('switchReady');
     document.querySelectorAll('.track *, .rank').forEach(el => el.getAnimations().forEach(animation => animation.cancel()));
   });
 })();
