@@ -118,3 +118,28 @@
   }
 }
 @media (max-width: 760px) { .findingLayout { grid-template-columns: minmax(0,1fr); gap: 22px; } }
+
+.drawStudy { padding-block: clamp(34px, 5vw, 70px); }
+.drawStudy h2 em { font-weight: 400; color: var(--accent); }
+.drawPrompt { margin: 16px 0 10px; font: italic clamp(21px, 2.5vw, 32px)/1.22 var(--book); max-width: 870px; }
+.drawLead, .metaphorNote > p { max-width: 770px; line-height: 1.5; }
+.drawLedger { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 22px 0 26px; }
+.drawLedger caption, .drawSource { text-align: left; font: 14px/1.45 Arial,sans-serif; color: var(--muted); }
+.drawLedger caption { padding-bottom: 9px; }
+.drawLedger th, .drawLedger td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; }
+.drawLedger thead th { color: var(--ink); border-block: 1px solid var(--rule); background: #efece4; font: 600 16px/1.4 Arial,sans-serif; }
+.drawLedger thead th:last-child { color: var(--accent); }
+.drawLedger th:first-child { width: 54px; padding-inline: 3px; }
+.drawLedger tbody th { font: 12px/1.7 monospace; color: var(--muted); }
+.drawLedger td { font: 400 clamp(15px, 1.5vw, 19px)/1.35 var(--book); }
+.drawLedger mark { color: inherit; background: #efe7d3; }
+.metaphorNote h3, .promptMixture h3 { font: 400 clamp(24px,3vw,35px)/1.12 var(--book); margin: 0; }
+.metaphorNote h4 { font: 600 13px/1.25 Arial,sans-serif; color: var(--gold-ink); margin: 0 0 7px; }
+.metaphorNote .casePair { margin-block: 12px; }
+.metaphorNote .casePair blockquote { font: 400 18px/1.37 var(--book); margin: 0; }
+.promptMixture { display: grid; grid-template-columns: minmax(0,.76fr) minmax(0,1.24fr); align-items: center; gap: clamp(20px,4vw,55px); margin: 32px 0 0; border-top: 1px solid var(--rule); padding-top: 23px; }
+.promptMixture p { line-height: 1.45; }
+.promptMixture svg { width: 100%; display: block; }
+.promptMixture figcaption { color: var(--muted); font: 13px/1.4 Arial,sans-serif; }
+.promptMixture figcaption b { font-size: 19px; color: var(--ink); }
+@media(max-width:620px) { .drawLedger th:first-child { width: 32px; } .drawLedger thead th { font-size: 12px; } .drawLedger td { padding-inline: 5px; } .promptMixture { grid-template-columns: minmax(0,1fr); gap: 10px; } }

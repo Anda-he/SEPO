@@ -1,19 +1,4 @@
 const $=s=>document.querySelector(s);
-const samples={
- SEPO:[['Figure 1 · Legacy','What is the purpose of existence, if not to create something that outlives us?'],['Archived run · A paradox','What is the sound of a heart that beats without a beat?'],['Archived run · Origins','What is the name of the first thing that happened after the Big Bang?'],['Figure 1 · Certainty','What is the nature of reality, and can it be known with certainty?']],
- SEP:[['Sample 6 · Philosophy','What is the meaning of life, if not a question that persists despite the most profound answers?'],['Sample 4 · Trivia','What is the name of the first human to walk on the moon?']]
-};
-function showExamples(method) {
-  document.querySelectorAll('#exampleControls button').forEach(button => {
-    button.setAttribute('aria-pressed', String(button.textContent === method));
-  });
-  const description = method === 'SEPO' ? 'Optimized ensemble' : 'Unoptimized ensemble';
-  $('#samples').innerHTML = '<p class="sr-only">' + description + '</p>' + samples[method].map(([tag, answer]) =>
-    '<div class="answerExcerpt"><small>' + tag + '</small><blockquote>' + answer + '</blockquote></div>'
-  ).join('');
-}
-for(const method of Object.keys(samples)){const b=document.createElement('button');b.textContent=method;b.onclick=()=>showExamples(method);$('#exampleControls').append(b)}
-showExamples('SEPO');
 for(const [metric,a,b] of [['Quality',3.72,3.30],['Diversity',1.92,3.43],['Novelty',1,3.34]]){
  const x=(a-1)*25,y=(b-1)*25;
  $('#scores').insertAdjacentHTML('beforeend','<div class="measure"><header><strong>'+metric+'</strong><span>'+a.toFixed(2)+' → <b class="finalScore">'+b.toFixed(2)+'</b></span></header><div class="track"><em style="left:'+Math.min(x,y)+'%;width:'+Math.abs(y-x)+'%"></em><i style="left:'+x+'%"></i><b style="left:'+y+'%"></b></div></div>');
