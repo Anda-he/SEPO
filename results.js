@@ -19,8 +19,8 @@
     const best=scores.slice(0,-1).sort((a,b)=>b.h-a.h)[0];
     return {qmax,cmax,scores,best,gap:scores[5].h-best.h};
   }
-  const featured=panels.filter(p=>[1,2].every(k=>calculate(p,k).gap>0))
-    .sort((a,b)=>Math.min(...[1,2].map(k=>calculate(b,k).gap))-Math.min(...[1,2].map(k=>calculate(a,k).gap)));
+  const featured=JSON.parse($('featuredPlots').dataset.pairs).map(([model,task])=>
+    panels.find(panel=>panel.model===model && panel.dataset===task));
   function isoPath(h,qmax,cmax) {
     // Include exact intersections with the plot edges as well as sampled interior points.
     const hit=y=>{const v=y/cmax;return 2*v>h?1+(qmax-1)*h*v/(2*v-h):Infinity;};

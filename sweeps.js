@@ -61,7 +61,8 @@ const origCaption=caption.textContent,origTail=tail.innerHTML;
 const observed='IntersectionObserver' in window?new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){e.target.classList.add('running');observed.unobserve(e.target);}},{threshold:.15}):null;
 function featuredSweeps(){
   board.replaceChildren();
-  for(const p of [...data].sort((a,b)=>b.gap-a.gap).slice(0,4)){
+  for(const [modelName,taskName] of JSON.parse(judges.dataset.pairs)){
+    const p=data.find(panel=>panel.model===modelName && panel.task===taskName);
     const fig=document.createElement('figure');fig.className='chartPanel sweepPanel';
     fig.innerHTML='<div class="panelCap"><div><span>'+p.model+'</span><h4>'+p.task+'</h4></div><div class="hmBadge"><small>SEPO H</small><strong>≈ '+p.h.toFixed(2)+'</strong></div></div>'+graphic(p,true,false)+'<div class="pointReadout">Best visible baseline: '+p.rivalName+' · H ≈ '+p.rival.toFixed(2)+'</div>';
     board.append(fig);if(observed)observed.observe(fig);
@@ -71,12 +72,14 @@ btn.addEventListener('click',()=>{
   judges.hidden=true;board.hidden=false;key.hidden=false;btn.setAttribute('aria-pressed','true');
   document.querySelectorAll('[data-measure]').forEach(b=>b.setAttribute('aria-pressed','false'));
   headline.textContent='embedding diversity';
-  caption.textContent='Four model–task pairs with the largest SEPO leads among readable points in Figure 12. Lines connect successive measured temperatures; darker markers mean hotter sampling.';
-  tail.innerHTML='The final red contour runs through the best readable SEPO point. All readable baselines have lower H in these panels. Some markers overlap in the original figure, so the ranking is approximate.';
+  caption.textContent='The same four settings across decoding temperatures. The vertical axis now measures embedding diversity. Darker markers indicate higher temperatures.';
+  tail.innerHTML='The red contour passes through the best readable SEPO point in each temperature sweep. The lead over the best readable baseline is narrow on Llama. Overlapping markers in Figure 12 limit the precision of this comparison.';
   featuredSweeps();
 });
 document.querySelectorAll('[data-measure]').forEach(b=>b.addEventListener('click',()=>{
-  board.hidden=true;judges.hidden=false;key.hidden=false;btn.setAttribute('aria-pressed','false');caption.textContent=origCaption;tail.innerHTML=origTail;
+  board.hidden=true;judges.hidden=false;key.hidden=false;btn.setAttribute('aria-pressed','false');caption.textContent=origCaption;
+  if(b.dataset.measure==='2')tail.textContent='SEPO leads on quality–novelty in three panels. On Llama with Artificial Hivemind, SEP scores 0.895 and SEPO scores 0.884.';
+  else tail.innerHTML=origTail;
 }));
 el('replayPlots').addEventListener('click',()=>{if(!board.hidden){featuredSweeps();board.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});}});
 model.onchange=task.onchange=show.onchange=render;render();
