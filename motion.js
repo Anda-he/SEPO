@@ -67,7 +67,7 @@
     '.method .sectionMark','.method h2','.methodLead','.method .intro','.steps article','.original',
     '.algorithmPlate','.methodPair>div',
     '#results>.sectionMark','#results>h2','#results>.standfirst','.plotHead','.chartKey','.figureTail',
-    '.explore','.resultsGrid>div','.transferFinding .sectionMark','.transferFinding h3',
+    '.transferFinding .sectionMark','.transferFinding h3',
     '.transferFinding article>p','.transferFinding .dataArt',
     '.findingSpread>.sectionMark','.findingLayout>div','.paperFindingPlate',
     '.answerSpread>.sectionMark','.answerSpread>h2','.answerSpread>p','.casePair>div',
@@ -96,27 +96,11 @@
   window.addEventListener('hashchange', finishAnchor);
   finishAnchor();
 
-  const ranking = document.querySelector('#ranks');
-  ranking.classList.add('chartStart');
-  [...ranking.children].forEach((row,index) => row.style.setProperty('--lag',(index * 50)+'ms'));
-  observe([ranking], list => list.classList.add('chartIn'));
-  observe(document.querySelectorAll('.track'), track => {
-    if (reduced.matches || !track.animate) return;
-    const base = track.querySelector('i').style.left;
-    const endpoint = track.querySelector('b');
-    const segment = track.querySelector('em');
-    const ease = {duration:960,easing:'cubic-bezier(.2,.75,.2,1)'};
-    endpoint.animate([{left:base},{left:endpoint.style.left}],ease);
-    segment.style.transformOrigin = parseFloat(base)>parseFloat(endpoint.style.left) ? 'right center':'left center';
-    segment.animate([{transform:'translateY(-50%) scaleX(0)'},{transform:'translateY(-50%) scaleX(1)'}],ease);
-  });
   reduced.addEventListener('change', () => {
     if (!reduced.matches) return;
     observers.forEach(observer => observer.disconnect());
     fragments.forEach(element => element.classList.add('entered'));
-    ranking.classList.add('chartIn');
     bars.forEach(el=>el.classList.add('barEntered'));
     if(switches)switches.classList.add('switchReady');
-    document.querySelectorAll('.track *, .rank').forEach(el => el.getAnimations().forEach(animation => animation.cancel()));
   });
 })();

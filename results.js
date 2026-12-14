@@ -1,5 +1,5 @@
 (() => {
-  const panels = [{"model":"Qwen3-1.7B","dataset":"Novelty Bench","methods":{"Base":[3.727,1.874,1.0],"Min-p":[3.741,1.663,1.149],"Verbalized":[3.311,2.884,3.728],"Multi-Turn":[3.235,2.126,2.914],"SEP":[3.482,3.295,3.691],"SEPO":[3.489,3.474,3.484]}},{"model":"Mistral-7B","dataset":"Novelty Bench","methods":{"Base":[4.382,1.77,1.0],"Min-p":[4.406,1.61,1.114],"Verbalized":[3.753,2.95,3.483],"Multi-Turn":[3.503,3.07,3.167],"SEP":[3.795,3.611,4.051],"SEPO":[3.728,3.663,3.66]}},{"model":"Llama-3.1-8B","dataset":"Novelty Bench","methods":{"Base":[4.524,1.94,1.0],"Min-p":[4.546,1.75,1.163],"Verbalized":[3.695,3.0,3.285],"Multi-Turn":[3.741,4.38,3.505],"SEP":[4.313,3.4,3.407],"SEPO":[4.166,3.358,3.466]}},{"model":"Qwen3-1.7B","dataset":"Artificial Hivemind","methods":{"Base":[3.795,1.474,1.0],"Min-p":[3.808,1.337,1.107],"Verbalized":[2.445,2.221,3.336],"Multi-Turn":[3.569,1.811,2.664],"SEP":[3.741,2.253,2.583],"SEPO":[3.339,3.768,3.549]}},{"model":"Mistral-7B","dataset":"Artificial Hivemind","methods":{"Base":[4.327,1.51,1.003],"Min-p":[4.349,1.42,1.093],"Verbalized":[3.434,2.32,2.858],"Multi-Turn":[3.183,2.87,3.0],"SEP":[3.786,2.747,3.509],"SEPO":[3.261,3.884,3.597]}},{"model":"Llama-3.1-8B","dataset":"Artificial Hivemind","methods":{"Base":[4.519,1.77,1.003],"Min-p":[4.533,1.53,1.095],"Verbalized":[2.585,2.541,3.336],"Multi-Turn":[3.483,4.3,3.497],"SEP":[4.343,2.589,2.971],"SEPO":[3.909,3.653,3.341]}},{"model":"Qwen3-1.7B","dataset":"Creativity Index","methods":{"Base":[3.997,1.532,1.0],"Min-p":[3.949,1.457,1.072],"Verbalized":[1.131,1.521,4.497],"Multi-Turn":[2.659,1.351,2.676],"SEP":[4.329,2.032,2.51],"SEPO":[3.516,3.947,3.239]}},{"model":"Mistral-7B","dataset":"Creativity Index","methods":{"Base":[3.239,1.798,1.0],"Min-p":[3.277,1.606,1.044],"Verbalized":[1.555,1.414,4.072],"Multi-Turn":[2.259,1.384,2.381],"SEP":[2.215,3.457,3.384],"SEPO":[2.723,2.894,3.937]}},{"model":"Llama-3.1-8B","dataset":"Creativity Index","methods":{"Base":[4.009,1.778,1.0],"Min-p":[4.034,1.717,1.08],"Verbalized":[1.168,1.857,4.497],"Multi-Turn":[3.217,3.737,3.349],"SEP":[4.245,3.362,3.04],"SEPO":[3.676,4.117,3.189]}},{"model":"Qwen3-1.7B","dataset":"Creative Math","methods":{"Base":[3.757,1.723,1.006],"Min-p":[3.69,1.745,1.149],"Verbalized":[1.82,3.427,4.181],"Multi-Turn":[3.555,1.191,1.746],"SEP":[3.677,1.915,1.578],"SEPO":[3.616,2.17,2.483]}},{"model":"Mistral-7B","dataset":"Creative Math","methods":{"Base":[1.629,3.242,1.0],"Min-p":[1.681,3.091,1.883],"Verbalized":[1.597,1.695,3.255],"Multi-Turn":[1.225,4.101,3.603],"SEP":[1.416,3.723,3.307],"SEPO":[1.54,3.723,2.929]}},{"model":"Llama-3.1-8B","dataset":"Creative Math","methods":{"Base":[2.721,2.636,1.006],"Min-p":[2.93,2.404,1.708],"Verbalized":[1.722,2.78,3.556],"Multi-Turn":[2.324,3.364,2.795],"SEP":[2.602,3.011,2.606],"SEPO":[2.605,2.532,3.226]}}];
+  const panels = [{"model":"Qwen3-1.7B","dataset":"Artificial Hivemind","methods":{"Base":[3.795,1.474,1.0],"Min-p":[3.808,1.337,1.107],"Verbalized":[2.445,2.221,3.336],"Multi-Turn":[3.569,1.811,2.664],"SEP":[3.741,2.253,2.583],"SEPO":[3.339,3.768,3.549]}},{"model":"Llama-3.1-8B","dataset":"Artificial Hivemind","methods":{"Base":[4.519,1.77,1.003],"Min-p":[4.533,1.53,1.095],"Verbalized":[2.585,2.541,3.336],"Multi-Turn":[3.483,4.3,3.497],"SEP":[4.343,2.589,2.971],"SEPO":[3.909,3.653,3.341]}},{"model":"Qwen3-1.7B","dataset":"Creativity Index","methods":{"Base":[3.997,1.532,1.0],"Min-p":[3.949,1.457,1.072],"Verbalized":[1.131,1.521,4.497],"Multi-Turn":[2.659,1.351,2.676],"SEP":[4.329,2.032,2.51],"SEPO":[3.516,3.947,3.239]}},{"model":"Mistral-7B","dataset":"Creativity Index","methods":{"Base":[3.239,1.798,1.0],"Min-p":[3.277,1.606,1.044],"Verbalized":[1.555,1.414,4.072],"Multi-Turn":[2.259,1.384,2.381],"SEP":[2.215,3.457,3.384],"SEPO":[2.723,2.894,3.937]}}];
   const methods = ['Base','Min-p','Verbalized','Multi-Turn','SEP','SEPO'];
   const colors = ['#646b6a','#8f704a','#756483','#506f70','#647697','#98412c'];
   const $ = id => document.getElementById(id);
@@ -81,20 +81,11 @@
     $('measureTitle').textContent=metric===1?'diversity':'novelty';
   }
   $('chartKey').innerHTML=methods.map((name,i)=>'<span><svg viewBox="0 0 22 18" width="22" height="18" aria-hidden="true">'+symbol(i,11,9)+'</svg>'+name+'</span>').join('');
-  const models=[...new Set(panels.map(p=>p.model))],tasks=[...new Set(panels.map(p=>p.dataset))];
-  for(const [id,names] of [['inspectModel',models],['inspectTask',tasks]])names.forEach(s=>$(id).add(new Option(s,s)));
-  $('inspectTask').value='Artificial Hivemind';
-  function inspect(){
-    const p=panels.find(p=>p.model===$('inspectModel').value&&p.dataset===$('inspectTask').value);
-    paint($('inspectPlot'),p);
-    const {scores}=calculate(p,metric);
-    $('inspectTable').innerHTML='<table><caption>Judge scores · T = 0.7</caption><thead><tr><th>Method</th><th>Quality</th><th>Diversity</th><th>Novelty</th><th>H¹</th></tr></thead><tbody>'+scores.map(s=>'<tr class="'+(s.i===5?'ours':'')+'"><th scope="row">'+s.name+'</th>'+p.methods[s.name].map(v=>'<td>'+v.toFixed(3)+'</td>').join('')+'<td>'+s.h.toFixed(3)+'</td></tr>').join('')+'</tbody></table><p class="note">¹ Harmonic mean of normalized quality and '+(metric===1?'diversity':'novelty')+'.</p>';
-  }
   for(const button of document.querySelectorAll('[data-measure]')){
     button.addEventListener('click',()=>{
       metric=Number(button.dataset.measure);
       document.querySelectorAll('[data-measure]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-      drawFeatured();inspect();
+      drawFeatured();
     });
   }
   $('replayPlots').addEventListener('click',()=>{
@@ -102,8 +93,7 @@
     drawFeatured();
     charts.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
   });
-  $('inspectModel').onchange=$('inspectTask').onchange=inspect;
-  drawFeatured();inspect();
+  drawFeatured();
   // Source: paper Tables 4 and 5. Values are reported differences and rates.
   const gains=[['Qwen3-30B-A3B',-.45,2.62,2.97],['Qwen3-32B',-.11,1.28,2.09]];
   $('transferArt').innerHTML=gains.map(([model,...vals])=>'<div class="gainBlock"><b>'+model+'</b>'+vals.map((v,i)=>'<div class="gainRow"><span>'+['Quality','Diversity','Novelty'][i]+'</span><i><u style="left:'+((Math.min(v,0)+.65)/3.85*100)+'%;width:'+(Math.abs(v)/3.85*100)+'%;background:'+(v<0?'#706c65':'var(--accent)')+'"></u></i><strong>'+(v>0?'+':'−')+Math.abs(v).toFixed(2)+'</strong></div>').join('')+'</div>').join('');
