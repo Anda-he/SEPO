@@ -180,3 +180,9 @@
   .methodWalk { grid-template-columns: minmax(0,1fr); }
   .methodWalk article { margin-bottom: 14px; }
 }
+
+.behaviorNotes { border-block: 1px solid var(--hair); padding: 16px 0; display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px 32px; }
+.behaviorNotes h3 { margin: 0 0 5px; font: 400 23px/1.18 var(--book); color: var(--ink); }
+.behaviorNotes p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.behaviorNotes em { color: var(--accent); }
+@media (max-width:680px) { .behaviorNotes { grid-template-columns: minmax(0,1fr); gap: 15px; } }
